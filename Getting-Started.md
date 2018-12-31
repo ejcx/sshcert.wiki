@@ -70,12 +70,14 @@ The key's randomart image is:
 ```
 
 ## Step 6. Sign the example key to create a certificate
-Using the SSH certificate authority private key, and the `sshcert` cli, sign your newly generated ssh public key:
+Using the SSH certificate authority private key, and the `sshcert` cli, sign your newly generated ssh public key. If successful, this will create a new file with your public key file name and `.cert` appended to the end of it. In the example, `examplekey.pub` when signed will create a new ssh certificate file in `examplekey.pub.cert`:
 ```
 ~ e :) sshcert sign --principals evan --private-key dbb3d292125cfe0a72a9af2e6201b91b --public-key examplekey.pub
 ```
 
-Note, `--principals` should be the linux user that you wish to SSH as.
+`sshcert sign` also supports a `--duration` argument, to specify how long the key will be valid for. By default, the key is good for 30m.
+
+Note, `--principals` should be the linux user that you wish to SSH as, `--private-key` is your certificate authority private key, and `--public-key` is the public key of the linux user that will be sshing in to the server.
 
 ## Step 7. SSH!
 Use your certificate and non-CA private key to SSH in to the remote server that is configured with your CA's public key.
